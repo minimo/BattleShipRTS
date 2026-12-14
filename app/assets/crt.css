@@ -1,0 +1,116 @@
+:root {
+  --p0: #0a1a10;
+  --p1: #113523;
+  --green: #6effb0;
+  --green-dim: #3fc47f;
+  --green-faint: #2a8f5c;
+  --amber: #d6ff5c;
+  --danger: #ff8168;
+  --bg: #061109;
+  --mono: 'Share Tech Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--green);
+  font-family: var(--mono);
+  overflow: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-shadow: 0 0 6px rgba(77, 255, 155, 0.35);
+}
+
+::selection {
+  background: rgba(77, 255, 155, 0.3);
+}
+
+/* ---- スクロールバー ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #04150c;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--green-faint);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-dim);
+}
+
+/* ---- CRT オーバーレイ ---- */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  mix-blend-mode: multiply;
+  z-index: 5;
+}
+
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.18) 90%, rgba(0, 0, 0, 0.34) 100%),
+    radial-gradient(ellipse at center, rgba(60, 255, 160, 0.06) 0%, rgba(0, 0, 0, 0) 65%);
+  z-index: 6;
+}
+
+.crt-flicker {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(120, 255, 190, 0.025);
+  animation: crt-flicker 5.5s infinite steps(1);
+  z-index: 7;
+}
+
+@keyframes crt-flicker {
+  0%, 96% { opacity: 0.5; }
+  96.5% { opacity: 0.85; }
+  97% { opacity: 0.35; }
+  97.5% { opacity: 0.75; }
+  98% { opacity: 0.5; }
+}
+
+/* ゆっくり流れる水平のロールバー */
+.crt-roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 110px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(120, 255, 190, 0) 0%, rgba(120, 255, 190, 0.045) 50%, rgba(120, 255, 190, 0) 100%);
+  animation: crt-roll 8s linear infinite;
+  z-index: 6;
+}
+
+@keyframes crt-roll {
+  0% { top: -120px; }
+  100% { top: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-flicker,
+  .crt-roll {
+    animation: none;
+  }
+}
